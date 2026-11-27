@@ -3,9 +3,9 @@ import { playgroundGames } from '~/data/playground'
 
 useSeoMeta({
   title: 'Playground — Aquib Shakeel',
-  description: 'A little room to play. A space for future mini web games and interactive experiments by Aquib Shakeel.',
+  description: 'A little room to play. Mini web games and interactive experiments by Aquib Shakeel, starting with Paint Mixer.',
   ogTitle: 'The Playground — Aquib Shakeel',
-  ogDescription: 'Mini games, small experiments, and a little creative curiosity. Coming soon.',
+  ogDescription: 'Mini games, small experiments, and a little creative curiosity. Try Paint Mixer.',
 })
 useScrollReveal()
 </script>
@@ -15,10 +15,10 @@ useScrollReveal()
     <section class="container playground-hero" aria-labelledby="playground-title">
       <NuxtLink class="back-link" to="/">Back to portfolio</NuxtLink>
       <div class="playground-heading">
-        <div><p class="eyebrow accent-text">LESS BUSINESS. MORE CURIOSITY.</p><h1 id="playground-title">The playground<span>.</span></h1><p>A little room to play, experiment, and see what happens.<br>Mini web games are on the way.</p></div>
+        <div><p class="eyebrow accent-text">LESS BUSINESS. MORE CURIOSITY.</p><h1 id="playground-title">The playground<span>.</span></h1><p>A little room to play, experiment, and see what happens.<br>Pick a game and follow your curiosity.</p></div>
         <span class="playground-heading-art" aria-hidden="true">✳</span>
       </div>
-      <div class="playground-toolbar"><span><AppIcon name="game" :size="19" />The collection</span><span>{{ playgroundGames.length }} games</span></div>
+      <div class="playground-toolbar"><span><AppIcon name="game" :size="19" />The collection</span><span>{{ playgroundGames.length }} {{ playgroundGames.length === 1 ? 'game' : 'games' }}</span></div>
       <div v-if="playgroundGames.length" class="games-grid">
         <NuxtLink v-for="game in playgroundGames" :key="game.id" :to="game.path" class="game-card"><AppIcon name="game" :size="36" /><span class="eyebrow">{{ game.category }}</span><h2>{{ game.title }}</h2><p>{{ game.description }}</p><span class="button button-light">Play game</span></NuxtLink>
       </div>

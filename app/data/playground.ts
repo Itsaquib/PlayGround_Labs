@@ -1,5 +1,4 @@
 // Add a route under app/pages/playground/ and register its game here.
-// The library stays deliberately empty until a playable game is available.
 export interface PlaygroundGame {
   id: string
   title: string
@@ -8,4 +7,12 @@ export interface PlaygroundGame {
   category: string
 }
 
-export const playgroundGames: PlaygroundGame[] = []
+export const playgroundGames: PlaygroundGame[] = [
+  {
+    id: 'paint-mixer',
+    title: 'Paint Mixer',
+    description: 'A little color intuition. Mix pigments to match the target and see how long your streak lasts.',
+    path: '/playground/paint-mixer',
+    category: 'Color puzzle',
+  },
+]
