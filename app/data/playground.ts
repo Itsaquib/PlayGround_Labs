@@ -9,6 +9,13 @@ export interface PlaygroundGame {
 
 export const playgroundGames: PlaygroundGame[] = [
   {
+    id: 'power-cut',
+    title: 'Power Cut',
+    description: 'Rotate the wires, reconnect the circuit, and light every bulb. Find a solution in fewer moves.',
+    path: '/playground/power-cut',
+    category: 'Logic puzzle',
+  },
+  {
     id: 'paint-mixer',
     title: 'Paint Mixer',
     description: 'A little color intuition. Mix pigments to match the target and see how long your streak lasts.',

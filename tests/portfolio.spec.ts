@@ -76,7 +76,7 @@ test('Playground navigation, direct access, and return link work', async ({ page
   await expect(page).toHaveURL(/\/playground$/)
   await expect(page.getByRole('heading', { name: 'The playground.' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Paint Mixer', exact: true })).toBeVisible()
-  await expect(page.getByText('1 game', { exact: true })).toBeVisible()
+  await expect(page.getByText('2 games', { exact: true })).toBeVisible()
   await page.reload()
   await expect(page.getByRole('heading', { name: 'The playground.' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
