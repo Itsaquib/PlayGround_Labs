@@ -33,6 +33,21 @@ defineProps<{ kind: ProjectVisual }>()
         <div class="query-footer"><span class="query-dot" /><span>Complex data. Clear answers.</span></div>
       </div>
     </div>
+    <div v-else-if="kind === 'adblock'" class="adblock-art">
+      <div class="adblock-browser">
+        <div class="adblock-toolbar"><span class="window-dots"><i /><i /><i /></span><span>A quieter page</span></div>
+        <div class="adblock-page">
+          <span class="adblock-heading">Room to focus.</span>
+          <div class="adblock-copy"><i /><i /><i /></div>
+          <div class="adblock-removed"><AppIcon name="close" :size="16" /><span>Ad element removed</span></div>
+        </div>
+      </div>
+      <div class="adblock-popup">
+        <strong>Fun Ad Blocker</strong>
+        <div class="adblock-state"><span>Enabled</span><span class="adblock-toggle" /></div>
+        <span class="adblock-caption">Less clutter. More focus.</span>
+      </div>
+    </div>
     <div v-else class="commerce-art">
       <div class="commerce-orbit orbit-one" /><div class="commerce-orbit orbit-two" />
       <div class="shopping-bag"><div class="bag-handle" /><span class="bag-star">✳</span></div>
@@ -41,3 +56,22 @@ defineProps<{ kind: ProjectVisual }>()
     </div>
   </div>
 </template>
+
+<style scoped>
+.project-visual-adblock { background: radial-gradient(ellipse at center, #354438, #202c25); }
+.adblock-art { height: 100%; position: relative; display: flex; align-items: center; justify-content: center; padding: 45px 24px 35px; }
+.adblock-browser { width: min(400px, 90%); border: 1px solid #63765c; background: var(--surface); border-radius: 8px; overflow: hidden; transform: rotate(-3deg); box-shadow: 8px 12px 0 #101c1544; }
+.adblock-toolbar { display: flex; align-items: center; gap: 18px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: .75rem monospace; color: var(--muted); }
+.adblock-page { padding: 18px 20px 24px; }
+.adblock-heading { font-family: var(--heading); font-size: 1.2rem; color: var(--ink); }
+.adblock-copy { display: grid; gap: 7px; margin-top: 13px; width: 55%; }
+.adblock-copy i { height: 4px; background: #718269; border-radius: 3px; }
+.adblock-copy i:last-child { width: 65%; }
+.adblock-removed { display: flex; align-items: center; gap: 7px; border: 1px dashed #6e7b61; border-radius: 4px; width: fit-content; padding: 7px 9px; margin-top: 15px; color: var(--accent); font-size: .75rem; }
+.adblock-popup { position: absolute; right: 22px; bottom: 24px; width: 182px; padding: 17px; border: 1px solid #899d72; border-radius: 8px; background: #263622; box-shadow: 0 12px 24px #0a150b55; transform: rotate(3deg); }
+.adblock-popup strong { display: block; font: 550 .9375rem var(--heading); color: var(--ink); }
+.adblock-state { display: flex; align-items: center; justify-content: space-between; margin-block: 12px; color: var(--sage); font-size: .8125rem; }
+.adblock-toggle { width: 31px; height: 18px; border-radius: 12px; padding: 3px; background: var(--sage); }
+.adblock-toggle::after { content: ''; display: block; width: 12px; height: 12px; border-radius: 50%; background: #263622; margin-left: auto; }
+.adblock-caption { display: block; color: #c2cfb7; font-size: .75rem; line-height: 1.5; }
+</style>

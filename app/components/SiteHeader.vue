@@ -9,6 +9,7 @@ let observer: IntersectionObserver | undefined
 let observeTimer: ReturnType<typeof setTimeout> | undefined
 const links = [
   { label: 'Work', to: '/#work', id: 'work' },
+  { label: 'Projects', to: '/projects', id: 'projects' },
   { label: 'Experience', to: '/#experience', id: 'experience' },
   { label: 'About', to: '/#about', id: 'about' },
   { label: 'Playground', to: '/playground', id: 'playground' },
@@ -33,6 +34,7 @@ function closeMenu(event: KeyboardEvent) {
 }
 
 function isActive(id: string) {
+  if (id === 'projects') return route.path === '/projects'
   return id === 'playground' ? route.path.startsWith('/playground') : route.path === '/' && activeSection.value === id
 }
 
@@ -60,7 +62,7 @@ onBeforeUnmount(() => {
         aquib<span class="brand-period">.</span>
       </NuxtLink>
       <nav class="desktop-nav" aria-label="Main navigation">
-        <NuxtLink v-for="link in links" :key="link.id" :to="link.to" :class="{ active: isActive(link.id) }" :aria-current="isActive(link.id) ? (link.id === 'playground' ? 'page' : 'location') : undefined">
+        <NuxtLink v-for="link in links" :key="link.id" :to="link.to" :class="{ active: isActive(link.id) }" :aria-current="isActive(link.id) ? (link.id === 'playground' || link.id === 'projects' ? 'page' : 'location') : undefined">
           {{ link.label }}<span v-if="link.id === 'playground'" class="nav-lab">LAB</span>
         </NuxtLink>
       </nav>
@@ -70,7 +72,7 @@ onBeforeUnmount(() => {
       </button>
     </div>
     <nav v-if="menuOpen" id="mobile-navigation" class="mobile-nav" aria-label="Mobile navigation">
-      <NuxtLink v-for="link in links" :key="link.id" :to="link.to" :aria-current="isActive(link.id) ? (link.id === 'playground' ? 'page' : 'location') : undefined" @click="menuOpen = false">{{ link.label }}</NuxtLink>
+      <NuxtLink v-for="link in links" :key="link.id" :to="link.to" :aria-current="isActive(link.id) ? (link.id === 'playground' || link.id === 'projects' ? 'page' : 'location') : undefined" @click="menuOpen = false">{{ link.label }}</NuxtLink>
       <a :href="'mailto:' + profile.email" @click="menuOpen = false">Let’s talk</a>
     </nav>
   </header>

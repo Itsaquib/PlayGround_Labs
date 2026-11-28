@@ -10,10 +10,10 @@ useSeoMeta({
 })
 useScrollReveal()
 
-const categories = ['All work', 'Full-stack', 'Real-time', 'Commerce'] as const
+const categories = ['All work', 'Full-stack', 'Real-time', 'Commerce', 'Browser Extensions'] as const
 const selectedCategory = ref<'All work' | ProjectCategory>('All work')
 const selectedProject = ref<Project | null>(null)
-const filteredProjects = computed(() => selectedCategory.value === 'All work' ? projects : projects.filter(project => project.category === selectedCategory.value))
+const filteredProjects = computed(() => (selectedCategory.value === 'All work' ? projects : projects.filter(project => project.category === selectedCategory.value)).slice(0, 4))
 const copyStatus = ref('')
 let copyTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -63,23 +63,14 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
       </div>
       <div class="work-toolbar" data-reveal>
         <div class="filter-list" role="group" aria-label="Filter projects">
-          <button v-for="category in categories" :key="category" class="filter-button" :class="{ selected: selectedCategory === category }" :aria-pressed="selectedCategory === category" @click="selectedCategory = category">{{ category }}<span v-if="category === 'All work'">{{ projects.length }}</span></button>
+          <button v-for="category in categories" :key="category" class="filter-button" :class="{ selected: selectedCategory === category }" :aria-pressed="selectedCategory === category" @click="selectedCategory = category">{{ category }}<span v-if="category === 'All work'">{{ Math.min(projects.length, 4) }}</span></button>
         </div>
         <span class="project-count" aria-live="polite" aria-atomic="true">{{ filteredProjects.length }} projects</span>
       </div>
       <TransitionGroup tag="div" name="projects" class="project-grid">
-        <article v-for="project in filteredProjects" :key="project.id" class="project-card">
-          <button class="project-open" :aria-label="'View ' + project.name + ' project details'" @click="selectedProject = project">
-            <ProjectVisual :kind="project.visual" />
-            <div class="project-card-content">
-              <span class="project-category">{{ project.category }}</span>
-              <div class="project-title-row"><h3>{{ project.name }}</h3><span class="project-open-icon"><AppIcon name="plus" :size="22" /></span></div>
-              <p>{{ project.tagline }}</p>
-              <div class="tag-list"><span v-for="tool in project.stack.slice(0, 4)" :key="tool" class="tag">{{ tool }}</span></div>
-            </div>
-          </button>
-        </article>
+        <ProjectCard v-for="project in filteredProjects" :key="project.id" :project="project" @select="selectedProject = $event" />
       </TransitionGroup>
+      <div class="all-projects-link"><NuxtLink class="button button-outline" to="/projects">View all {{ projects.length }} projects <AppIcon name="layers" :size="18" /></NuxtLink></div>
       <ProjectDialog :project="selectedProject" @close="selectedProject = null" />
     </section>
 
@@ -150,3 +141,7 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
     </section>
   </main>
 </template>
+
+<style scoped>
+.all-projects-link { margin-top: 32px; text-align: center; }
+</style>

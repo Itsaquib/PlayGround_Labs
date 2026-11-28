@@ -55,7 +55,16 @@ onBeforeUnmount(() => {
         <ul class="project-highlights"><li v-for="highlight in project.highlights" :key="highlight">{{ highlight }}</li></ul>
         <h3>The toolkit</h3>
         <div class="tag-list"><span v-for="tool in project.stack" :key="tool" class="tag">{{ tool }}</span></div>
+        <template v-if="project.implementationNote">
+          <h3>Implementation note</h3>
+          <p class="dialog-description">{{ project.implementationNote }}</p>
+        </template>
+        <a v-if="project.sourceUrl" class="button button-outline project-source" :href="project.sourceUrl" target="_blank" rel="noopener noreferrer"><AppIcon name="github" :size="18" />View source on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </template>
   </dialog>
 </template>
+
+<style scoped>
+.project-source { margin-top: 26px; }
+</style>

@@ -1,5 +1,5 @@
-export type ProjectCategory = 'Full-stack' | 'Real-time' | 'Commerce'
-export type ProjectVisual = 'workflow' | 'fleet' | 'query' | 'commerce'
+export type ProjectCategory = 'Full-stack' | 'Real-time' | 'Commerce' | 'Browser Extensions'
+export type ProjectVisual = 'workflow' | 'fleet' | 'query' | 'commerce' | 'adblock'
 
 export interface Project {
   id: string
@@ -10,6 +10,8 @@ export interface Project {
   description: string
   stack: string[]
   highlights: string[]
+  implementationNote?: string
+  sourceUrl?: string
 }
 
 export const profile = {
@@ -24,6 +26,24 @@ export const profile = {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'fun-ad-blocker',
+    name: 'Fun Ad Blocker',
+    category: 'Browser Extensions',
+    visual: 'adblock',
+    tagline: 'Less clutter. More focus.',
+    description: 'A lightweight Chromium extension that removes selected advertising elements from webpages, monitors dynamically loaded content, and provides a simple toggle to enable or pause removal across supported browser tabs.',
+    stack: ['JavaScript', 'HTML', 'CSS', 'Chrome Extensions API', 'Manifest V3', 'MutationObserver'],
+    highlights: [
+      'Removes elements matching advertising selectors and iframe elements.',
+      'Monitors page changes with MutationObserver to handle dynamically added content.',
+      'Provides an accessible popup with enabled, paused, loading, and error states.',
+      'Saves the enable/pause preference using chrome.storage.local.',
+      'Applies toggle changes across supported open tabs through extension messaging.',
+    ],
+    implementationNote: 'Removal happens in the page DOM. The current implementation removes all iframes, which can affect legitimate embeds. Pausing stops further removal; reloading restores removed content.',
+    sourceUrl: 'https://github.com/Itsaquib/fun_extensions',
+  },
   {
     id: 'requisition-tracker',
     name: 'Requisition Tracker',
@@ -77,6 +97,54 @@ export const projects: Project[] = [
       'Led development across authentication, product management, and payments.',
       'Implemented secure OAuth and JWT authentication.',
       'Integrated Razorpay with webhook-based transaction tracking.',
+    ],
+  },
+  // Resume_2025.pdf; the same ticketing features appear as Mortgage Connect in Resume_Aquib_Shakeel_2025.pdf.
+  {
+    id: 'ticketing-system',
+    name: 'Ticketing System',
+    category: 'Full-stack',
+    visual: 'workflow',
+    tagline: 'From reported issues to actionable insights.',
+    description: 'A ticket management application with custom issue fields, team and individual assignment, and embedded reporting. Also described as Mortgage Connect (MConnect) in an earlier resume.',
+    stack: ['Nuxt.js', 'Node.js', 'GraphQL', 'Vuex', 'Kendo UI', 'Power BI', 'HTML', 'CSS'],
+    highlights: [
+      'Built ticket creation and management with custom fields for reporting issues.',
+      'Enabled assignment to specific teams or individuals.',
+      'Integrated GraphQL for frontend-backend data retrieval.',
+      'Embedded Power BI reports for ticket trends, resolution metrics, and team performance.',
+    ],
+  },
+  // Resume_Aquib_Shakeel_2025.pdf: asset/loan positions, distinct from transaction workflows.
+  {
+    id: 'mortgage-assets-management',
+    name: 'Mortgage Assets Management',
+    category: 'Full-stack',
+    visual: 'query',
+    tagline: 'A clearer view of mortgage loan positions.',
+    description: 'A mortgage asset and loan management application focused on tracking loan positions, querying mortgage data, and keeping position updates synchronized.',
+    stack: ['Nuxt.js', 'Vuex', 'Node.js', 'Express.js', 'SQL Server', 'Kendo UI', 'HTML', 'CSS'],
+    highlights: [
+      'Developed tools to manage mortgage assets and loans and track loan positions.',
+      'Implemented advanced data queries for analysis of mortgage data.',
+      'Built update mechanisms for synchronized mortgage loan positions.',
+      'Created a responsive interface using Nuxt.js and Kendo UI.',
+    ],
+  },
+  // Resume_2025.pdf: payment/invoice/settlement workflows, distinct from loans/agreements/claims.
+  {
+    id: 'payment-management',
+    name: 'Payment Management',
+    category: 'Full-stack',
+    visual: 'commerce',
+    tagline: 'Keeping payments, invoices, and settlements connected.',
+    description: 'A payment workflow application for managing transactions, invoices, and settlements, with a multi-criteria search for payment details.',
+    stack: ['Nuxt.js', 'Vuex', 'GraphQL', 'Kendo UI', 'REST API'],
+    highlights: [
+      'Developed payment workflows covering transactions, invoices, and settlements.',
+      'Built a Payment Search feature with multiple filtering criteria.',
+      'Integrated GraphQL and REST APIs for data exchange between frontend and backend.',
+      'Used Vuex to maintain consistent application state and synchronized data.',
     ],
   },
 ]
