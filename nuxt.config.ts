@@ -20,7 +20,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#111311' },
         { name: 'description', content: 'Aquib Shakeel is a senior software developer in Pune, India, building thoughtful web applications with Vue.js, Nuxt.js, and Node.js.' },
       ],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '${baseURL}favicon.svg' }],
     },
     pageTransition: { name: 'page', mode: 'out-in' },
   },
