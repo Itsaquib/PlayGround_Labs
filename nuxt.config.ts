@@ -1,3 +1,4 @@
+const baseURL = process.env.NUXT_APP_BASE_URL || '/'
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-24',
   // Ignore machine-wide DEBUG flags when building deployable server output.
@@ -11,6 +12,7 @@ export default defineNuxtConfig({
   ],
   typescript: { strict: true },
   app: {
+    baseURL,
     head: {
       htmlAttrs: { lang: 'en' },
       title: 'Aquib Shakeel — Senior Software Developer',
