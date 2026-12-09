@@ -9,6 +9,13 @@ export interface PlaygroundGame {
 
 export const playgroundGames: PlaygroundGame[] = [
   {
+    id: 'shadow-match',
+    title: 'Shadow Match',
+    description: 'Move the light, turn the objects, and bring their shadows together. Match the silhouette to light up the wall.',
+    path: '/playground/shadow-match',
+    category: 'Spatial puzzle',
+  },
+  {
     id: 'power-cut',
     title: 'Power Cut',
     description: 'Rotate the wires, reconnect the circuit, and light every bulb. Find a solution in fewer moves.',
