@@ -28,6 +28,24 @@ The browser tests use an installed Google Chrome and launch the production serve
 
 Production output is in `.output/`. Deploy it to a Nuxt/Nitro-compatible Node host and run `node .output/server/index.mjs` with a supported Node version. The home and Playground pages are prerendered during the build.
 
+## GitHub Pages
+
+The deployment workflow in `.github/workflows/deploy.yaml` runs on every push to `main`, or manually from the Actions tab. It installs the lockfile with `npm ci` using Node 24.22.3, builds with Nuxt's `github_pages` preset, and deploys `.output/public` to <https://itsaquib.github.io/PlayGround_Labs/>. The preset prerenders linked pages, emits `404.html`, and creates `.nojekyll`; no Node server runs on Pages.
+
+In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Push these changes to `main` to trigger deployment. No personal token or deployment secret is required. See the [Nuxt Pages guide](https://nuxt.com/deploy/github-pages) and [GitHub workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+Only the workflow sets `NUXT_APP_BASE_URL=/PlayGround_Labs/`. Local development, ordinary builds, and the existing browser tests continue to use `/`. Internal Nuxt links, bundled assets, the favicon, and both résumé downloads respect the configured base URL. Keep public-file anchors base-aware when adding downloads.
+
+To reproduce the Pages build in PowerShell:
+
+```powershell
+$env:NUXT_APP_BASE_URL = '/PlayGround_Labs/'
+npm.cmd run build -- --preset github_pages
+Remove-Item Env:NUXT_APP_BASE_URL
+```
+
+Serve `.output/public` mounted at `/PlayGround_Labs/` to verify that output locally. Run a normal `npm run build` again before using the existing Node-server preview or browser tests; the static output replaces `.output/`.
+
 ## Update the portfolio
 
 - `app/data/portfolio.ts`: profile, projects, experience, and skills.

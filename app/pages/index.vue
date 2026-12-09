@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { experience, profile, projects, skillGroups, type Project, type ProjectCategory } from '~/data/portfolio'
 
+const resumeUrl = `${useRuntimeConfig().app.baseURL.replace(/\/$/, '')}${profile.resume}`
+
 useSeoMeta({
   title: 'Aquib Shakeel — Senior Software Developer',
   description: 'Senior software developer in Pune, India. Explore my work in Vue.js, Nuxt.js, Node.js, real-time systems, and enterprise applications.',
@@ -39,7 +41,7 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
         <p class="hero-description">Hi, I’m Aquib. I turn complex problems into reliable, intuitive web applications — from the first interaction to the systems behind it.</p>
         <div class="hero-actions">
           <a class="button button-light" href="#work">Explore my work <AppIcon name="layers" :size="18" /></a>
-          <a class="button button-outline" :href="profile.resume" download>Download résumé <AppIcon name="download" :size="18" /></a>
+          <a class="button button-outline" :href="resumeUrl" download>Download résumé <AppIcon name="download" :size="18" /></a>
         </div>
         <div class="hero-location"><AppIcon name="location" :size="16" /><span>{{ profile.location }}</span><span class="location-divider" /><span>Vue.js &amp; Node.js specialist</span></div>
       </div>
@@ -80,7 +82,7 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
           <p class="eyebrow accent-text">THE JOURNEY SO FAR</p>
           <h2 id="experience-title">Built on<br>experience<span class="accent-text">.</span></h2>
           <p>From crafting responsive websites to leading teams and building production systems.</p>
-          <a class="text-link" :href="profile.resume" download>Get the full résumé <AppIcon name="download" :size="18" /></a>
+          <a class="text-link" :href="resumeUrl" download>Get the full résumé <AppIcon name="download" :size="18" /></a>
         </div>
         <div class="experience-list" data-reveal>
           <details v-for="(job, index) in experience" :key="job.company + job.role" class="experience-item" :open="index === 0">
