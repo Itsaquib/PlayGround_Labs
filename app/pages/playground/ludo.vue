@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { HOME, YARD, createLudo, destination, moveToken, rollDie } from '~/games/ludo'
+import { useLudoSounds } from '~/games/ludoSounds'
 
 useSeoMeta({
   title: 'Ludo — Aquib Shakeel',
   description: 'Play a local game of Ludo with 2–4 players. Roll the die, dodge captures and race all four tokens home.',
 })
 
+const { soundOn, toggleSound, playSound } = useLudoSounds()
 const game = ref(createLudo(4))
 const current = computed(() => game.value.players[game.value.turn]!)
 const rolling = ref(false)
@@ -47,6 +49,7 @@ function changeCount(count: number) {
 function roll() {
   if (rolling.value || game.value.moves.length || game.value.won) return
   rolling.value = true
+  playSound('roll')
   const die = Math.floor(Math.random() * 6) + 1
   timer = setTimeout(() => {
     rollDie(game.value, die)
@@ -61,6 +64,7 @@ function move(index: number) {
   const end = destination(from, game.value.die!)
   function advance(step: number) {
     moving.value = { index, step }
+    playSound('step')
     timer = setTimeout(() => {
       if (step < end) return advance(step + 1)
       moveToken(game.value, index)
@@ -83,10 +87,20 @@ function moveLabel(index: number) {
 <template>
   <main id="main-content" class="playground-page ludo">
     <section class="container game" aria-labelledby="ludo-title">
-      <NuxtLink class="back-link" to="/playground">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7" /></svg>
-        Back to Playground
-      </NuxtLink>
+      <div class="toolbar">
+        <NuxtLink class="back-link" to="/playground">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7" /></svg>
+          Back to Playground
+        </NuxtLink>
+        <button class="sound" aria-label="Game sound" :aria-pressed="soundOn" @click="toggleSound">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3Z" />
+            <path v-if="soundOn" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+            <path v-else d="m16 9 6 6m0-6-6 6" />
+          </svg>
+          Sound {{ soundOn ? 'on' : 'off' }}
+        </button>
+      </div>
 
       <div class="heading">
         <h1 id="ludo-title">Ludo<span class="accent-text">.</span></h1>
@@ -197,17 +211,20 @@ function moveLabel(index: number) {
 <style scoped>
 .ludo { background: radial-gradient(ellipse at 42% 50%, #29322080, transparent 70%); }
 .game { max-width: 1030px; padding-block: 24px 76px; }
-.back-link, .heading, .local, .help, .legend, .legend span, .row, .players-heading, .status, .eyebrow, .primary, .choices button {
+.toolbar, .sound, .back-link, .heading, .local, .help, .legend, .legend span, .row, .players-heading, .status, .eyebrow, .primary, .choices button {
   display: flex;
   align-items: center;
   gap: 9px;
 }
-.back-link { width: fit-content; text-decoration: none; }
+.toolbar { justify-content: space-between; }
+.back-link { text-decoration: none; }
+.sound { min-height: 44px; padding: 0; color: var(--muted); background: transparent; font-size: .8125rem; }
+.sound:hover { color: var(--ink); }
 .heading { gap: 24px; margin: 9px 0 28px; }
 h1 { font-size: clamp(2.6rem, 4.4vw, 3.75rem); line-height: 1.12; letter-spacing: -.065em; font-weight: 600; }
 .local { border-left: 1px solid var(--line); padding-left: 22px; color: var(--muted); }
 .local, .help, .new-game { font-size: .875rem; }
-.heading svg, .primary svg, .legend svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sound svg, .heading svg, .primary svg, .legend svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .help { margin-left: auto; background: transparent; min-height: 44px; padding: 0; }
 .help:hover { color: var(--accent); }
 .new-game { gap: 9px; min-height: 44px; padding: 9px 16px; }
@@ -218,7 +235,11 @@ h1 { font-size: clamp(2.6rem, 4.4vw, 3.75rem); line-height: 1.12; letter-spacing
 .table :deep(.Blue) { --tile: #579afa; --piece: #297fff; --light: #82b6ff; }
 .controls { display: grid; gap: 20px; }
 .panel { border-radius: 16px; border: 1px solid #353c30; background: var(--surface); padding: 24px; }
-.turn { position: relative; background: radial-gradient(ellipse at right top, color-mix(in srgb, var(--tile) 12%, transparent), transparent 80%), var(--surface); }
+.turn {
+  position: relative;
+  border-color: color-mix(in srgb, var(--tile) 38%, var(--surface));
+  background: radial-gradient(ellipse at right top, color-mix(in srgb, var(--tile) 20%, transparent), transparent 85%), var(--surface);
+}
 .turn::before {
   content: '';
   position: absolute;
@@ -257,10 +278,12 @@ button { touch-action: manipulation; }
   border-radius: 9px;
   color: #221a13;
   font-weight: 750;
-  background: var(--accent);
-  box-shadow: 0 3px #bc6946;
+  --button-color: var(--light, var(--accent));
+  background: var(--button-color);
+  box-shadow: 0 3px color-mix(in srgb, var(--button-color) 68%, black);
 }
-.primary:hover:enabled, .choices button:hover { background: #ffad88; }
+.turn button:focus-visible { outline-color: var(--light); }
+.primary:hover:enabled, .choices button:hover { background: color-mix(in srgb, var(--button-color) 82%, white); }
 .primary:disabled { cursor: wait; }
 .primary:active, .choices button:active { transform: translateY(2px); box-shadow: none; }
 .choices { display: flex; gap: 7px; }
