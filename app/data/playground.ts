@@ -9,6 +9,13 @@ export interface PlaygroundGame {
 
 export const playgroundGames: PlaygroundGame[] = [
   {
+    id: 'chain-lab',
+    title: 'Chain Lab',
+    description: 'Pick three tiles and set off a chain reaction. Can you reach every tile on all five boards?',
+    path: '/playground/chain-lab',
+    category: 'Strategy puzzle',
+  },
+  {
     id: 'ludo',
     title: 'Ludo',
     description: 'Roll the dice and race your four tokens home. Play with 2–4 people on one device.',
