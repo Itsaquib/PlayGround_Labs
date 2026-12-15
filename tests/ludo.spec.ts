@@ -86,3 +86,53 @@ test('Playground opens Ludo with selectable pawns and alternative move buttons',
   await page.getByRole('link', { name: 'Back to Playground' }).click()
   await expect(page).toHaveURL(/\/playground$/)
 })
+
+test('turn actions match the player and sound can be muted', async ({ page }) => {
+  await page.goto('/playground/ludo')
+  const roll = page.getByRole('button', { name: 'Roll dice' })
+  const sound = page.getByRole('button', { name: 'Game sound' })
+  const moves = page.getByRole('group', { name: 'Legal moves' })
+  const turnColor = () => page.locator('.turn .eyebrow').evaluate(node => getComputedStyle(node).color)
+  const colors = new Set<string>()
+  await page.evaluate(() => {
+    Math.random = () => 0
+    const start = OscillatorNode.prototype.start
+    OscillatorNode.prototype.start = function (time) {
+      performance.mark('ludo-note')
+      start.call(this, time)
+    }
+  })
+  const notes = () => page.evaluate(() => performance.getEntriesByName('ludo-note').length)
+  for (const name of ['Red', 'Green', 'Yellow', 'Blue']) {
+    await expect(page.getByRole('heading', { name: name + '’s turn' })).toBeVisible()
+    const color = await turnColor()
+    colors.add(color)
+    await expect(roll).toHaveCSS('background-color', color)
+    await roll.press('Enter')
+  }
+  expect(colors.size).toBe(4)
+  await expect(page.getByRole('heading', { name: 'Red’s turn' })).toBeVisible()
+  await page.evaluate(() => { Math.random = () => 0.99 })
+  await roll.press('Enter')
+  await expect(moves.getByRole('button').first()).toHaveCSS('background-color', await turnColor())
+  const afterRoll = await notes()
+  expect(afterRoll).toBeGreaterThan(0)
+  await moves.getByRole('button').first().click()
+  await expect(roll).toBeEnabled()
+  expect(await notes()).toBe(afterRoll + 1)
+
+  await roll.click()
+  const moveSix = moves.getByRole('button', { name: 'Move token 1 by 6' })
+  await expect(moveSix).toBeVisible()
+  const beforeSteps = await notes()
+  await moveSix.click()
+  await expect(roll).toBeEnabled()
+  expect(await notes()).toBe(beforeSteps + 6)
+
+  await sound.click()
+  await expect(sound).toHaveAttribute('aria-pressed', 'false')
+  await roll.click()
+  await moveSix.click()
+  await expect(roll).toBeEnabled()
+  expect(await notes()).toBe(beforeSteps + 6)
+})
