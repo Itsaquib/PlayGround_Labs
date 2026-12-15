@@ -38,9 +38,9 @@ test('deployment serves assets, downloads, deep links, and interactive game navi
   await expect(page).toHaveURL(new RegExp(`${path('projects')}/?$`))
   await expect(page.getByRole('button', { name: /View .+ project details/ })).toHaveCount(8)
   await navigate(/Playground/)
-  await expect(page.locator('.game-card')).toHaveCount(3)
+  await expect(page.locator('.game-card')).toHaveCount(4)
 
-  for (const slug of ['paint-mixer', 'power-cut', 'shadow-match']) {
+  for (const slug of ['paint-mixer', 'power-cut', 'shadow-match', 'ludo']) {
     await page.locator(`.game-card[href="${path(`playground/${slug}`)}"]`).click()
     await expect(page).toHaveURL(new RegExp(`${path(`playground/${slug}`)}/?$`))
     // Refresh each deep link to test static HTML rather than router-only navigation.
@@ -55,6 +55,9 @@ test('deployment serves assets, downloads, deep links, and interactive game navi
       await expect(page.locator('.wire-tile')).toHaveCount(9)
       await page.locator('.wire-tile').first().click()
       await expect(page.locator('.move-count')).toHaveText('1')
+    } else if (slug === 'ludo') {
+      await page.getByRole('button', { name: '3 players' }).click()
+      await expect(page.getByRole('button', { name: '3 players' })).toHaveAttribute('aria-pressed', 'true')
     } else {
       const rotation = page.getByRole('slider', { name: 'Object 1 rotation', exact: true })
       await expect(rotation).toBeEnabled()
