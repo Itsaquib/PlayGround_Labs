@@ -9,6 +9,13 @@ export interface PlaygroundGame {
 
 export const playgroundGames: PlaygroundGame[] = [
   {
+    id: 'ludo',
+    title: 'Ludo',
+    description: 'Roll the dice and race your four tokens home. Play with 2–4 people on one device.',
+    path: '/playground/ludo',
+    category: 'Board game',
+  },
+  {
     id: 'shadow-match',
     title: 'Shadow Match',
     description: 'Move the light, turn the objects, and bring their shadows together. Match the silhouette to light up the wall.',
